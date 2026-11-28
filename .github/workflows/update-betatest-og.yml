@@ -35,7 +35,7 @@ jobs:
           let description = 'No hay ninguna sesión de pruebas abierta en este instante. Únete a Discord para enterarte cuando abramos cupos.';
           let image = 'https://app.zyrisland.net/assets/icons/zyrakatv-ico.png';
           let cardType = 'summary';
-          let themeColor = '#cc1224';
+          let themeColor = '#ededed';
 
           if (isOpen) {
             const srv = data.servidor || {};
@@ -43,14 +43,14 @@ jobs:
 
             ogTitle = data.titulo || 'BetaTest Oficial — ZyrIsland';
             pageTitle = `${ogTitle} | ZyrAkaTV™`;
-            themeColor = '#10b981';
+            themeColor = '#ededed';
 
             const lines = [];
             if (srv.ip) {
-              lines.push(`🌐 IP: ${srv.ip}`);
+              lines.push(`<:qrcode_icon:1569527644230516849> **IP:** ${srv.ip}`);
             }
             if (srv.version) {
-              lines.push(`⛺ Version: ${srv.version}`);
+              lines.push(`<:minecraft_icon:1569527632196927488> **Version:** ${srv.version}`);
             }
 
             if (data.subtitulo || objetivos.length > 0) {
@@ -58,11 +58,11 @@ jobs:
             }
 
             if (data.subtitulo) {
-              lines.push(`🗺️ Descripcion: ${data.subtitulo}`);
+              lines.push(`<:map:1569522428323823697> **Descripcion:** ${data.subtitulo}`);
             }
 
             if (objetivos.length > 0) {
-              lines.push('🎯 Objetivos:');
+              lines.push('<:checkpoint:1569524211142103070> **Objetivos:**');
               objetivos.forEach((obj) => lines.push(`• ${obj}`));
             }
 
