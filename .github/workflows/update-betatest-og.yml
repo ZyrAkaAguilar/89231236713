@@ -1,4 +1,4 @@
-name: Actualizar Embed de BetaTest en GitHub Pages
+name: Actualizar Web y Embed en Vivo de BetaTest
 
 on:
   push:
@@ -10,13 +10,16 @@ permissions:
   contents: write
 
 jobs:
-  update-og-tags:
+  sync-betatest:
     runs-on: ubuntu-latest
     steps:
       - name: Obtener repositorio
         uses: actions/checkout@v4
 
-      - name: Inyectar etiquetas Open Graph en betatest/index.html
+      - name: Actualizar HTML y Embed de Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_MESSAGE_ID: ${{ secrets.DISCORD_MESSAGE_ID }}
         run: |
           node << 'EOF'
           const fs = require('fs');
@@ -28,47 +31,77 @@ jobs:
           let html = fs.readFileSync(htmlPath, 'utf8');
 
           const isOpen = data && data.activo === true;
+          const siteUrl = 'https://zyrisland.net/betatest/';
+
+          const EMOJI_IP = '<:qrcode_icon:1569527644230516849>';
+          const EMOJI_VERSION = '<:minecraft_icon:1569527632196927488>';
+          const EMOJI_DESC = '<:map:1569522428323823697>';
+          const EMOJI_OBJETIVOS = '<:checkpoint:1569524211142103070>';
 
           let pageTitle = 'NO HAY BETATEST DISPONIBLES | ZyrAkaTV™';
-          let ogTitle = 'NO HAY BETATEST DISPONIBLES';
-          let description = 'No hay ninguna sesión de pruebas abierta en este instante. Estamos preparando las próximas mecánicas y mapas; únete a Discord para enterarte en cuanto abramos cupos.';
-          let image = 'https://app.zyrisland.net/assets/icons/zyrakatv-ico.png';
-          let cardType = 'summary';
-          let themeColor = '#cc1224';
+          let embedTitle = 'NO HAY BETATEST DISPONIBLES';
+          let plainDesc = 'No hay ninguna sesión de pruebas abierta en este instante. Únete a Discord para enterarte cuando abramos cupos.';
+          let discordDesc = plainDesc;
+          let imageUrl = '';
+          let hexColor = '#cc1224';
+          let decimalColor = 13373988;
 
           if (isOpen) {
             const srv = data.servidor || {};
             const objetivos = Array.isArray(data.objetivos_prueba) ? data.objetivos_prueba : [];
 
-            ogTitle = data.titulo || 'BetaTest Oficial — ZyrIsland';
-            pageTitle = `${ogTitle} | ZyrAkaTV™`;
-            themeColor = '#10b981';
+            embedTitle = data.titulo || 'BetaTest Oficial — ZyrIsland';
+            pageTitle = `${embedTitle} | ZyrAkaTV™`;
+            hexColor = '#10b981';
+            decimalColor = 1096065;
 
-            const lines = [];
+            const plainLines = [];
+            const discordLines = [];
+
             if (srv.ip) {
-              lines.push(`IP del BetaTest: ${srv.ip}${srv.version ? ` (${srv.version})` : ''}`);
+              plainLines.push(`IP: ${srv.ip}`);
+              discordLines.push(`${EMOJI_IP} **IP:** ${srv.ip}`);
             }
-            if (data.subtitulo) {
-              lines.push('');
-              lines.push(data.subtitulo);
-            }
-            if (objetivos.length > 0) {
-              lines.push('');
-              lines.push('Objetivos del BetaTest:');
-              objetivos.forEach((obj) => lines.push(`• ${obj}`));
+            if (srv.version) {
+              plainLines.push(`Version: ${srv.version}`);
+              discordLines.push(`${EMOJI_VERSION} **Version:** ${srv.version}`);
             }
 
-            description = lines.join('\n');
+            if (data.subtitulo || objetivos.length > 0) {
+              plainLines.push('');
+              discordLines.push('');
+            }
+
+            if (data.subtitulo) {
+              plainLines.push(`Descripcion: ${data.subtitulo}`);
+              discordLines.push(`${EMOJI_DESC} **Descripcion:** ${data.subtitulo}`);
+            }
+
+            if (objetivos.length > 0) {
+              plainLines.push('Objetivos:');
+              discordLines.push(`${EMOJI_OBJETIVOS} **Objetivos:**`);
+              objetivos.forEach((obj) => {
+                plainLines.push(`• ${obj}`);
+                discordLines.push(`• ${obj}`);
+              });
+            }
+
+            plainDesc = plainLines.join('\n');
+            discordDesc = discordLines.join('\n');
 
             if (data.imagen && String(data.imagen).trim() !== '') {
-              image = String(data.imagen).trim();
-              cardType = 'summary_large_image';
+              imageUrl = String(data.imagen).trim();
             }
           } else if (data && data.mensaje_cerrado) {
-            ogTitle = data.mensaje_cerrado.titulo || ogTitle;
-            description = data.mensaje_cerrado.descripcion || description;
+            embedTitle = data.mensaje_cerrado.titulo || embedTitle;
+            plainDesc = data.mensaje_cerrado.descripcion || plainDesc;
+            discordDesc = plainDesc;
+            if (data.mensaje_cerrado.proxima_fecha) {
+              discordDesc += `\n\n📅 **Próxima apertura:** ${data.mensaje_cerrado.proxima_fecha}`;
+            }
           }
 
+          // 1. Actualizar etiquetas Open Graph en betatest/index.html
           const esc = (str) =>
             String(str)
               .replace(/&/g, '&amp;')
@@ -76,24 +109,70 @@ jobs:
               .replace(/</g, '&lt;')
               .replace(/>/g, '&gt;');
 
+          const ogImage = imageUrl || 'https://app.zyrisland.net/assets/icons/zyrakatv-ico.png';
+          const cardType = imageUrl ? 'summary_large_image' : 'summary';
+
           const newOgBlock = `<!-- OG:START -->
               <title>${esc(pageTitle)}</title>
-              <meta name="description" content="${esc(description)}">
-              <meta name="theme-color" content="${esc(themeColor)}">
+              <meta name="description" content="${esc(plainDesc)}">
+              <meta name="theme-color" content="${esc(hexColor)}">
               <meta property="og:type" content="website">
-              <meta property="og:site_name" content="ZyrAkaTV™ | BetaTest">
-              <meta property="og:title" content="${esc(ogTitle)}">
-              <meta property="og:description" content="${esc(description)}">
-              <meta property="og:url" content="https://zyrisland.net/betatest/">
-              <meta property="og:image" content="${esc(image)}">
+              <meta property="og:site_name" content="ZyrAkaTV™ | Betatest">
+              <meta property="og:title" content="${esc(embedTitle)}">
+              <meta property="og:description" content="${esc(plainDesc)}">
+              <meta property="og:url" content="${siteUrl}">
+              <meta property="og:image" content="${esc(ogImage)}">
               <meta name="twitter:card" content="${esc(cardType)}">
-              <meta name="twitter:title" content="${esc(ogTitle)}">
-              <meta name="twitter:description" content="${esc(description)}">
-              <meta name="twitter:image" content="${esc(image)}">
+              <meta name="twitter:title" content="${esc(embedTitle)}">
+              <meta name="twitter:description" content="${esc(plainDesc)}">
+              <meta name="twitter:image" content="${esc(ogImage)}">
               <!-- OG:END -->`;
 
           const updatedHtml = html.replace(/<!-- OG:START -->[\s\S]*?<!-- OG:END -->/, newOgBlock);
           fs.writeFileSync(htmlPath, updatedHtml, 'utf8');
+
+          // 2. Actualizar el Embed en vivo en Discord vía Webhook
+          (async () => {
+            const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+            const messageId = process.env.DISCORD_MESSAGE_ID;
+
+            if (!webhookUrl || !messageId) {
+              console.log('Faltan DISCORD_WEBHOOK_URL o DISCORD_MESSAGE_ID en Secrets.');
+              return;
+            }
+
+            const embedPayload = {
+              author: {
+                name: 'ZyrAkaTV™ | Betatest'
+              },
+              title: embedTitle,
+              url: siteUrl,
+              description: discordDesc,
+              color: decimalColor
+            };
+
+            if (imageUrl) {
+              embedPayload.image = { url: imageUrl };
+            }
+
+            const editEndpoint = `${webhookUrl.replace(/\/$/, '')}/messages/${messageId.trim()}`;
+            const res = await fetch(editEndpoint, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                content: '',
+                embeds: [embedPayload],
+                attachments: []
+              })
+            });
+
+            if (!res.ok) {
+              const errText = await res.text();
+              throw new Error(`Error de Discord (${res.status}): ${errText}`);
+            }
+
+            console.log('Embed de Discord actualizado correctamente.');
+          })();
           EOF
 
       - name: Guardar cambios en el repositorio
@@ -101,4 +180,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add betatest/index.html
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: actualizar metadatos Open Graph de BetaTest" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: actualizar metadatos de BetaTest" && git push)
