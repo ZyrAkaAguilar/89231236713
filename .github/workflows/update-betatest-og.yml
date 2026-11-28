@@ -1,0 +1,104 @@
+name: Actualizar Embed de BetaTest en GitHub Pages
+
+on:
+  push:
+    paths:
+      - 'betatest/betatest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-og-tags:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+
+      - name: Inyectar etiquetas Open Graph en betatest/index.html
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+
+          const jsonPath = 'betatest/betatest.json';
+          const htmlPath = 'betatest/index.html';
+
+          const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+          let html = fs.readFileSync(htmlPath, 'utf8');
+
+          const isOpen = data && data.activo === true;
+
+          let pageTitle = 'NO HAY BETATEST DISPONIBLES | ZyrAkaTV™';
+          let ogTitle = 'NO HAY BETATEST DISPONIBLES';
+          let description = 'No hay ninguna sesión de pruebas abierta en este instante. Estamos preparando las próximas mecánicas y mapas; únete a Discord para enterarte en cuanto abramos cupos.';
+          let image = 'https://app.zyrisland.net/assets/icons/zyrakatv-ico.png';
+          let cardType = 'summary';
+          let themeColor = '#cc1224';
+
+          if (isOpen) {
+            const srv = data.servidor || {};
+            const objetivos = Array.isArray(data.objetivos_prueba) ? data.objetivos_prueba : [];
+
+            ogTitle = data.titulo || 'BetaTest Oficial — ZyrIsland';
+            pageTitle = `${ogTitle} | ZyrAkaTV™`;
+            themeColor = '#10b981';
+
+            const lines = [];
+            if (srv.ip) {
+              lines.push(`IP del BetaTest: ${srv.ip}${srv.version ? ` (${srv.version})` : ''}`);
+            }
+            if (data.subtitulo) {
+              lines.push('');
+              lines.push(data.subtitulo);
+            }
+            if (objetivos.length > 0) {
+              lines.push('');
+              lines.push('Objetivos del BetaTest:');
+              objetivos.forEach((obj) => lines.push(`• ${obj}`));
+            }
+
+            description = lines.join('\n');
+
+            if (data.imagen && String(data.imagen).trim() !== '') {
+              image = String(data.imagen).trim();
+              cardType = 'summary_large_image';
+            }
+          } else if (data && data.mensaje_cerrado) {
+            ogTitle = data.mensaje_cerrado.titulo || ogTitle;
+            description = data.mensaje_cerrado.descripcion || description;
+          }
+
+          const esc = (str) =>
+            String(str)
+              .replace(/&/g, '&amp;')
+              .replace(/"/g, '&quot;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+
+          const newOgBlock = `<!-- OG:START -->
+              <title>${esc(pageTitle)}</title>
+              <meta name="description" content="${esc(description)}">
+              <meta name="theme-color" content="${esc(themeColor)}">
+              <meta property="og:type" content="website">
+              <meta property="og:site_name" content="ZyrAkaTV™ | BetaTest">
+              <meta property="og:title" content="${esc(ogTitle)}">
+              <meta property="og:description" content="${esc(description)}">
+              <meta property="og:url" content="https://zyrisland.net/betatest/">
+              <meta property="og:image" content="${esc(image)}">
+              <meta name="twitter:card" content="${esc(cardType)}">
+              <meta name="twitter:title" content="${esc(ogTitle)}">
+              <meta name="twitter:description" content="${esc(description)}">
+              <meta name="twitter:image" content="${esc(image)}">
+              <!-- OG:END -->`;
+
+          const updatedHtml = html.replace(/<!-- OG:START -->[\s\S]*?<!-- OG:END -->/, newOgBlock);
+          fs.writeFileSync(htmlPath, updatedHtml, 'utf8');
+          EOF
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add betatest/index.html
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: actualizar metadatos Open Graph de BetaTest" && git push)
