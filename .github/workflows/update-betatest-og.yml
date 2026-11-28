@@ -47,10 +47,10 @@ jobs:
 
             const lines = [];
             if (srv.ip) {
-              lines.push(`<:qrcode_icon:1569527644230516849> **IP:** ${srv.ip}`);
+              lines.push(`🌐 𝗜𝗣: ${srv.ip}`);
             }
             if (srv.version) {
-              lines.push(`<:minecraft_icon:1569527632196927488> **Version:** ${srv.version}`);
+              lines.push(`⛺ 𝗩𝗲𝗿𝘀𝗶𝗼𝗻: ${srv.version}`);
             }
 
             if (data.subtitulo || objetivos.length > 0) {
@@ -58,11 +58,11 @@ jobs:
             }
 
             if (data.subtitulo) {
-              lines.push(`<:map:1569522428323823697> **Descripcion:** ${data.subtitulo}`);
+              lines.push(`🗺️ 𝗗𝗲𝘀𝗰𝗿𝗶𝗽𝗰𝗶𝗼𝗻: ${data.subtitulo}`);
             }
 
             if (objetivos.length > 0) {
-              lines.push('<:checkpoint:1569524211142103070> **Objetivos:**');
+              lines.push('🎯 𝗢𝗯𝗷𝗲𝘁𝗶𝘃𝗼𝘀:');
               objetivos.forEach((obj) => lines.push(`• ${obj}`));
             }
 
