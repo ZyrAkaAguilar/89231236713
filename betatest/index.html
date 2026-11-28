@@ -3,25 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>BetaTest Official | ZyrAkaTV™</title>
-    <meta name="description" content="Estado en vivo y acceso a los BetaTests públicos de ZyrIsland.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://zyrisland.net/betatest/">
-    <meta name="theme-color" content="#cc1224">
 
+    <!-- OG:START -->
+    <title>NO HAY BETATEST DISPONIBLES | ZyrAkaTV™</title>
+    <meta name="description" content="No hay ninguna sesión de pruebas abierta en este instante. Estamos preparando las próximas mecánicas y mapas; únete a Discord para enterarte en cuanto abramos cupos.">
+    <meta name="theme-color" content="#cc1224">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ZyrAkaTV™ | Betatest">
-    <meta property="og:title" content="BetaTest Oficial — ZyrIsland">
-    <meta property="og:description" content="Consulta la disponibilidad en tiempo real y únete a las pruebas públicas de ZyrIsland.">
+    <meta property="og:site_name" content="ZyrAkaTV™ | BetaTest">
+    <meta property="og:title" content="NO HAY BETATEST DISPONIBLES">
+    <meta property="og:description" content="No hay ninguna sesión de pruebas abierta en este instante. Estamos preparando las próximas mecánicas y mapas; únete a Discord para enterarte en cuanto abramos cupos.">
     <meta property="og:url" content="https://zyrisland.net/betatest/">
     <meta property="og:image" content="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="BetaTest Official — ZyrIsland">
-    <meta name="twitter:description" content="Consulta la disponibilidad en tiempo real y únete a las pruebas públicas de ZyrIsland.">
+    <meta name="twitter:title" content="NO HAY BETATEST DISPONIBLES">
+    <meta name="twitter:description" content="No hay ninguna sesión de pruebas abierta en este instante. Estamos preparando las próximas mecánicas y mapas; únete a Discord para enterarte en cuanto abramos cupos.">
     <meta name="twitter:image" content="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png">
+    <!-- OG:END -->
 
     <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
@@ -76,9 +75,6 @@
             color: var(--accent-red);
         }
 
-        /* =========================================================
-           ANIMACIONES GLOBALES & MICRO-INTERACCIONES
-           ========================================================= */
         @keyframes heroKenBurns {
             0% { transform: scale(1) translate3d(0, 0, 0); }
             50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
@@ -204,9 +200,7 @@
             left: 135%;
         }
 
-        /* =========================================================
-           NAVBAR & MENÚ MÓVIL GLASSMORPHISM
-           ========================================================= */
+        /* NAVBAR & MENÚ MÓVIL */
         .navbar {
             position: fixed;
             top: 0;
@@ -313,9 +307,7 @@
             display: none;
         }
 
-        /* =========================================================
-           ESCENARIO PRINCIPAL & FONDOS AMBIENTALES
-           ========================================================= */
+        /* ESCENARIO PRINCIPAL */
         .betatest-stage {
             position: relative;
             flex: 1;
@@ -395,9 +387,7 @@
             margin: 0 auto;
         }
 
-        /* =========================================================
-           BARRA DE ESTADO & UTILIDADES PÚBLICAS
-           ========================================================= */
+        /* BARRA DE ESTADO */
         .app-control-bar {
             display: flex;
             align-items: center;
@@ -511,9 +501,6 @@
             animation: stageFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* =========================================================
-           LOADING STATE
-           ========================================================= */
         .loading-box {
             text-align: center;
             padding: 95px 20px;
@@ -535,12 +522,55 @@
             animation: spin 0.9s linear infinite;
         }
 
-        /* =========================================================
-           ESTADO ABIERTO (BETATEST ACTIVO)
-           ========================================================= */
+        /* BANNER VISUAL DEL BETATEST (SOLO CUANDO ACTIVO === TRUE) */
+        .beta-banner-showcase {
+            position: relative;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #282836;
+            border-top: 3px solid var(--accent-red);
+            margin-bottom: 30px;
+            background: #0c0c12;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8);
+        }
+
+        .beta-banner-showcase img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .beta-banner-showcase:hover img {
+            transform: scale(1.025);
+        }
+
+        .beta-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(7, 7, 11, 0.96) 0%,
+                rgba(7, 7, 11, 0.42) 55%,
+                rgba(7, 7, 11, 0.12) 100%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px 34px;
+        }
+
+        /* CABECERA DEL BETATEST */
         .live-header {
             text-align: center;
-            margin-bottom: 38px;
+            margin-bottom: 34px;
+        }
+
+        .live-header.inside-banner {
+            text-align: left;
+            margin-bottom: 0;
         }
 
         .live-badges-row {
@@ -549,23 +579,27 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
+        }
+
+        .live-header.inside-banner .live-badges-row {
+            justify-content: flex-start;
         }
 
         .status-badge-open {
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            background-color: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.42);
+            background-color: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
             color: #34d399;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 800;
             letter-spacing: 1.6px;
             text-transform: uppercase;
-            padding: 7px 15px;
+            padding: 7px 14px;
             border-radius: 5px;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(6px);
         }
 
         .pulse-dot-green {
@@ -580,47 +614,53 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background-color: rgba(204, 18, 36, 0.15);
-            border: 1px solid rgba(204, 18, 36, 0.38);
-            color: #ff5c6c;
-            font-size: 0.76rem;
+            background-color: rgba(204, 18, 36, 0.18);
+            border: 1px solid rgba(204, 18, 36, 0.42);
+            color: #ff6b79;
+            font-size: 0.75rem;
             font-weight: 800;
             letter-spacing: 1.4px;
             text-transform: uppercase;
-            padding: 7px 15px;
+            padding: 7px 14px;
             border-radius: 5px;
+            backdrop-filter: blur(6px);
         }
 
         .version-pill-top {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background-color: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #e6e6f0;
-            font-size: 0.76rem;
+            background-color: rgba(15, 15, 22, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f0f0f8;
+            font-size: 0.75rem;
             font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            padding: 7px 15px;
+            padding: 7px 14px;
             border-radius: 5px;
+            backdrop-filter: blur(6px);
         }
 
         .live-header h1 {
-            font-size: clamp(2rem, 4.6vw, 3.25rem);
+            font-size: clamp(1.9rem, 4.4vw, 3.1rem);
             font-weight: 900;
-            margin: 0 0 14px 0;
+            margin: 0 0 10px 0;
             line-height: 1.12;
             letter-spacing: -0.8px;
-            text-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+            text-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
         }
 
         .live-header p {
-            color: #c8c8d4;
-            font-size: 1.05rem;
-            max-width: 720px;
+            color: #d6d6e2;
+            font-size: 1.02rem;
+            max-width: 740px;
             margin: 0 auto;
-            line-height: 1.65;
+            line-height: 1.6;
+        }
+
+        .live-header.inside-banner p {
+            margin: 0;
         }
 
         /* TARJETA HERO IP */
@@ -630,8 +670,8 @@
             border: 1px solid #282836;
             border-top: 3px solid var(--accent-red);
             border-radius: 12px;
-            padding: 32px 36px;
-            margin-bottom: 26px;
+            padding: 30px 34px;
+            margin-bottom: 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -758,7 +798,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 22px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         .spec-card {
@@ -877,7 +917,7 @@
             transition: width 0.5s ease;
         }
 
-        /* SECCIÓN DIVIDIDA: OBJETIVOS (SOLO LECTURA) + ACCIONES DISCORD */
+        /* SECCIÓN DIVIDIDA: OBJETIVOS + ACCIONES DISCORD */
         .details-split {
             display: grid;
             grid-template-columns: 1.38fr 1fr;
@@ -1058,9 +1098,13 @@
             color: #ffffff;
         }
 
-        /* =========================================================
-           ESTADO CERRADO (CERO INFORMACIÓN INTERNA EXPUESTA)
-           ========================================================= */
+        .btn-copy-discord-msg.copied {
+            border-color: var(--accent-green);
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+        }
+
+        /* ESTADO CERRADO */
         .locked-wrapper {
             max-width: 720px;
             margin: 14px auto 0 auto;
@@ -1193,9 +1237,7 @@
             transform: translateY(-2px);
         }
 
-        /* =========================================================
-           MODALES PÚBLICOS (GUÍA DE CONEXIÓN & REPORTE DE BUGS)
-           ========================================================= */
+        /* MODALES */
         .app-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1406,9 +1448,6 @@
             min-width: 180px;
         }
 
-        /* =========================================================
-           TOAST & BOTÓN VOLVER ARRIBA
-           ========================================================= */
         .toast-banner {
             position: fixed;
             bottom: 28px;
@@ -1477,9 +1516,7 @@
             transform: translateY(-3px);
         }
 
-        /* =========================================================
-           FOOTER UNIFICADO
-           ========================================================= */
+        /* FOOTER */
         .site-footer {
             position: relative;
             z-index: 2;
@@ -1549,9 +1586,7 @@
         .footer-socials a { color: #888; font-size: 1.2rem; transition: color 0.3s; }
         .footer-socials a:hover { color: #fff; }
 
-        /* =========================================================
-           ACCESIBILIDAD & RESPONSIVE DESIGN (MÓVIL & TABLET)
-           ========================================================= */
+        /* RESPONSIVE */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -1736,6 +1771,15 @@
             .betatest-stage {
                 margin-top: 68px;
                 padding: 22px 18px 72px 18px;
+            }
+
+            .beta-banner-showcase img {
+                min-height: 250px;
+                max-height: 300px;
+            }
+
+            .beta-banner-overlay {
+                padding: 20px 18px;
             }
 
             .app-control-bar {
@@ -1958,7 +2002,6 @@
         </div>
     </main>
 
-    <!-- MODAL PÚBLICO 1: GUÍA DE CONEXIÓN (SOLO DISPONIBLE CUANDO ACTIVO === TRUE) -->
     <div class="app-modal-backdrop" id="connect-modal" aria-hidden="true" role="dialog" aria-labelledby="connect-modal-title">
         <div class="app-modal-card">
             <div class="modal-header">
@@ -1974,7 +2017,6 @@
         </div>
     </div>
 
-    <!-- MODAL PÚBLICO 2: GENERADOR DE REPORTE DE BUGS (SOLO DISPONIBLE CUANDO ACTIVO === TRUE) -->
     <div class="app-modal-backdrop" id="bug-modal" aria-hidden="true" role="dialog" aria-labelledby="bug-modal-title">
         <div class="app-modal-card">
             <div class="modal-header">
@@ -2076,9 +2118,6 @@
         let activeSessionData = null;
         let toastTimer;
 
-        /* =========================================================
-           MENÚ HAMBURGUESA MÓVIL & DRAWER GLASSMORPHISM
-           ========================================================= */
         const navToggle = document.getElementById("nav-toggle");
         const mobileDrawer = document.getElementById("mobile-nav-drawer");
         const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
@@ -2113,9 +2152,6 @@
             }, { passive: true });
         }
 
-        /* =========================================================
-           BARRA DE PROGRESO DE SCROLL & BOTÓN VOLVER ARRIBA
-           ========================================================= */
         const scrollProgressBar = document.getElementById("scroll-progress-bar");
         const backToTopBtn = document.getElementById("back-to-top-btn");
 
@@ -2133,9 +2169,6 @@
             });
         }
 
-        /* =========================================================
-           PARTÍCULAS INTERACTIVAS EN EL ESCENARIO
-           ========================================================= */
         (function initParticles() {
             const canvas = document.getElementById("betatest-particles");
             if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2206,9 +2239,6 @@
             });
         }
 
-        /* =========================================================
-           MODALES PÚBLICOS (SOLO ACCESIBLES CON SESIÓN ACTIVA)
-           ========================================================= */
         function openModal(id) {
             if (!activeSessionData || activeSessionData.activo !== true) return;
             const modal = document.getElementById(id);
@@ -2337,7 +2367,7 @@
                 if (btnElement) {
                     const originalHTML = btnElement.innerHTML;
                     btnElement.classList.add("copied");
-                    btnElement.innerHTML = `<i class="fas fa-check"></i> ¡IP Copiada!`;
+                    btnElement.innerHTML = `<i class="fas fa-check"></i> ¡Copiado!`;
                     setTimeout(() => {
                         btnElement.classList.remove("copied");
                         btnElement.innerHTML = originalHTML;
@@ -2348,9 +2378,6 @@
             }
         }
 
-        /* =========================================================
-           CONSULTA DE JUGADORES (SEGÚN CONFIGURACIÓN DEL JSON)
-           ========================================================= */
         async function fetchLivePlayersIfEnabled(data) {
             const srv = data.servidor || {};
             const jug = data.jugadores || {};
@@ -2382,9 +2409,6 @@
             };
         }
 
-        /* =========================================================
-           VISTA CERRADA: CERO INFORMACIÓN DE SERVIDOR O PRUEBAS
-           ========================================================= */
         function renderLockedState(closedData) {
             const closed = closedData || {};
             const root = document.getElementById("betatest-root");
@@ -2393,6 +2417,9 @@
                 drawerBadge.textContent = "CERRADO";
                 drawerBadge.style.background = "";
             }
+
+            const titleText = closed.titulo || "NO HAY BETATEST DISPONIBLES";
+            const descText = closed.descripcion || "No hay ninguna sesión de pruebas abierta en este instante. Únete a Discord para enterarte cuando abramos cupos.";
 
             document.title = "No Disponible! | ZyrAkaTV";
 
@@ -2403,8 +2430,8 @@
                         <span class="pulse-dot-red"></span>
                         <span>SESIÓN INACTIVA • ACCESO CERRADO</span>
                     </div>
-                    <h1>${closed.titulo || "NO HAY BETATEST DISPONIBLES"}</h1>
-                    <p>${closed.descripcion || "No hay ninguna sesión de pruebas abierta en este instante. Únete a Discord para enterarte cuando abramos cupos."}</p>
+                    <h1>${titleText}</h1>
+                    <p>${descText}</p>
 
                     ${closed.proxima_fecha ? `
                     <div class="next-session-box">
@@ -2426,9 +2453,6 @@
             bindSpotlightCards(root);
         }
 
-        /* =========================================================
-           VISTA ABIERTA: SOLO DATOS DEFINIDOS EN BETATEST.JSON
-           ========================================================= */
         function renderOpenState(data, players) {
             const root = document.getElementById("betatest-root");
             const drawerBadge = document.getElementById("drawer-beta-badge");
@@ -2439,6 +2463,7 @@
 
             const srv = data.servidor || {};
             const objetivos = Array.isArray(data.objetivos_prueba) ? data.objetivos_prueba : [];
+            const bannerImg = (data.imagen || "").trim();
             const ip = srv.ip || "";
             const version = srv.version || "";
             const acceso = srv.acceso || "";
@@ -2448,35 +2473,46 @@
 
             const freeSlots = Math.max(0, players.maximos - players.actuales);
             const pct = players.maximos > 0 ? Math.min(100, Math.round((players.actuales / players.maximos) * 100)) : 0;
-            document.title = `${data.titulo || "BetaTest Abierto"} | ZyrAkaTV`;
+            const sessionTitle = data.titulo || "BETATEST PÚBLICO";
 
-            const discordAnnouncement = [
-                `# <:minecraft_icon:1569527632196927488> **${data.titulo || "BETATEST PÚBLICO!"}**`,
-                `- ¡Entra ahora al **BetaTest** oficial de ZyrIsland!`,
-                ip ? `- **IP:** \`${ip}\`${version ? ` | **Versión:** \`${version}\`` : ""}` : "",
-                `<:domain_icon:1569527603814207518> **Panel del BetaTest:** https://zyrisland.net/betatest/`
-            ].filter(Boolean).join("\n");
+            document.title = `${sessionTitle} | ZyrAkaTV`;
+
+            const headerInnerHTML = `
+                <div class="live-badges-row">
+                    <span class="status-badge-open">
+                        <span class="pulse-dot-green"></span>
+                        BETATEST ABIERTO • EN VIVO
+                    </span>
+                    ${acceso ? `
+                    <span class="access-badge">
+                        <i class="fas fa-shield-alt"></i> ${acceso}
+                    </span>` : ""}
+                    ${version ? `
+                    <span class="version-pill-top">
+                        <i class="fas fa-cube"></i> ${version}
+                    </span>` : ""}
+                </div>
+                <h1>${sessionTitle}</h1>
+                ${data.subtitulo ? `<p>${data.subtitulo}</p>` : ""}
+            `;
 
             root.innerHTML = `
                 <div class="view-animate">
-                    <header class="live-header">
-                        <div class="live-badges-row">
-                            <span class="status-badge-open">
-                                <span class="pulse-dot-green"></span>
-                                BETATEST ABIERTO • EN VIVO
-                            </span>
-                            ${acceso ? `
-                            <span class="access-badge">
-                                <i class="fas fa-shield-alt"></i> ${acceso}
-                            </span>` : ""}
-                            ${version ? `
-                            <span class="version-pill-top">
-                                <i class="fas fa-cube"></i> ${version}
-                            </span>` : ""}
+                    ${bannerImg ? `
+                    <section class="beta-banner-showcase" id="beta-banner-box" aria-label="Portada oficial del BetaTest">
+                        <img src="${bannerImg}" alt="${sessionTitle}" onerror="document.getElementById('beta-banner-box').style.display='none'; document.getElementById('beta-fallback-header').style.display='block';">
+                        <div class="beta-banner-overlay">
+                            <header class="live-header inside-banner">
+                                ${headerInnerHTML}
+                            </header>
                         </div>
-                        <h1>${data.titulo || "BETATEST PÚBLICO"}</h1>
-                        ${data.subtitulo ? `<p>${data.subtitulo}</p>` : ""}
-                    </header>
+                    </section>
+                    <header class="live-header" id="beta-fallback-header" style="display:none;">
+                        ${headerInnerHTML}
+                    </header>` : `
+                    <header class="live-header">
+                        ${headerInnerHTML}
+                    </header>`}
 
                     ${ip ? `
                     <section class="ip-hero-card spotlight-surface" aria-label="Dirección IP del servidor">
@@ -2568,7 +2604,7 @@
                                 <div class="card-heading-row">
                                     <h2 class="card-heading"><i class="fab fa-discord"></i> Reportes & Comunidad</h2>
                                 </div>
-                                <p>Entra al servidor oficial de Discord para reportar cualquier fallo encontrado y enterarte al instante de las próximas sesiones.</p>
+                                <p>Entra al servidor oficial de Discord para reportar cualquier fallo encontrado o copia el enlace único de esta sesión para compartirlo sin caché.</p>
                             </div>
                             <div class="discord-btns-stack">
                                 <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" class="btn-discord-join btn-glow-sweep">
@@ -2577,8 +2613,8 @@
                                 <button type="button" id="btn-card-bug-report" class="btn-bug-report btn-glow-sweep">
                                     <i class="fas fa-bug"></i> Crear Reporte de Bug
                                 </button>
-                                <button type="button" id="btn-copy-discord" class="btn-copy-discord-msg">
-                                    <i class="fas fa-share-alt"></i> Invitar amigos (Ficha Discord)
+                                <button type="button" id="btn-copy-unique-link" class="btn-copy-discord-msg">
+                                    <i class="fas fa-link"></i> Copiar Link del BetaTest
                                 </button>
                             </div>
                         </div>
@@ -2604,14 +2640,12 @@
                 openModal("bug-modal");
             });
 
-            document.getElementById("btn-copy-discord").addEventListener("click", () => {
-                copyText(discordAnnouncement, "Ficha formateada lista para pegar en Discord");
+            document.getElementById("btn-copy-unique-link").addEventListener("click", function () {
+                const uniqueUrl = `https://zyrisland.net/betatest/?v=${Date.now()}`;
+                copyText(uniqueUrl, "Link único copiado (sin caché para Discord)", this);
             });
         }
 
-        /* =========================================================
-           SINCRONIZACIÓN EN VIVO CON BETATEST.JSON
-           ========================================================= */
         function updateTelemetryClock(isOpen, online = true) {
             const dot = document.getElementById("telemetry-dot");
             const statusText = document.getElementById("telemetry-status-text");
