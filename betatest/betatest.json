@@ -2,6 +2,7 @@
   "activo": false,
   "titulo": "ZyrIsland Minigames - Beta v0.1",
   "subtitulo": "Betatest Official, organizado en MINECRAFT ESPAÑOL.",
+  "imagen": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
   "servidor": {
     "ip": "play.zyrisland.net",
     "version": "Java 1.21.11",
