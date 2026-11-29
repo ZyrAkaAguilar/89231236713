@@ -1,0 +1,40 @@
+[
+  {
+    "id": "zyrakatv",
+    "minecraft_username": "ZyrAkaAguilar",
+    "nombre": "ZyrAkaTV",
+    "discord_nombre": "ZyrAkaTV™",
+    "discord_usuario": "zyrakatv",
+    "descripcion": "Fundador de ZyrAkaTV™ y director principal de ZyrIsland. Encargado de la dirección creativa, desarrollo de sistemas y mecánicas personalizadas, arquitectura web, producción audiovisual y organización general de eventos en vivo.",
+    "roles": [
+      "Fundador",
+      "Director de Eventos",
+      "Lead Developer",
+      "Productor"
+    ],
+    "redes": {
+      "youtube": "https://www.youtube.com/@cynakaagl",
+      "instagram": "https://www.instagram.com/cynakaagl/",
+      "discord": "https://discord.gg/DVBdqXgsGu",
+      "web": "https://zyrisland.net/"
+    }
+  },
+  {
+    "id": "avathecat",
+    "minecraft_username": "AvaTheCat",
+    "nombre": "AvaTheCat",
+    "discord_nombre": "AvaTheCat",
+    "discord_usuario": "avathecat",
+    "descripcion": "Artista principal del ZyrIsland Team. Responsable de la dirección estética, diseño visual, texturas personalizadas y acabados artísticos que mantienen la esencia Minecraft con una identidad única en cada evento.",
+    "roles": [
+      "Lead Artist",
+      "Estética & Arte",
+      "Resource Pack Artist"
+    ],
+    "redes": {
+      "instagram": "",
+      "twitter": "",
+      "youtube": ""
+    }
+  }
+]

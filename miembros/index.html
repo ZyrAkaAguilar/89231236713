@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Perfil de Miembro | ZyrAkaTV™</title>
+    <meta name="description" content="Perfil oficial de miembro del ZyrIsland Team — ZyrAkaTV™.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#cc1224">
+
+    <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
+    <link rel="shortcut icon" href="../favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="ZyrAkaTV" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <nav class="navbar" id="navbar" aria-label="Navegación principal">
+        <div class="nav-left">
+            <a href="../index.html" class="nav-link">Inicio</a>
+            <a href="../index.html#miembros" class="nav-link active">Miembros</a>
+            <a href="https://zyrisland.net/blog/" class="nav-link">Blog</a>
+            <a href="https://zyrisland.net/soporte/terminos" class="nav-link">Terminos</a>
+            <a href="https://zyrisland.net/soporte/reglas" class="nav-link">Privacidad</a>
+        </div>
+
+        <a href="../index.html" class="nav-center" aria-label="ZyrAkaTV Inicio">
+            <img src="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png" alt="Logo oficial de ZyrAkaTV" class="brand-logo">
+            <div class="brand-text">
+                <span class="brand-title">ZYRAKA<sup class="trademark">™</sup></span>
+                <span class="brand-subtitle">TV</span>
+            </div>
+        </a>
+
+        <div class="nav-right">
+            <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram de ZyrAkaTV"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@cynakaagl" target="_blank" rel="noopener" class="social-icon" aria-label="Canal de YouTube de ZyrAkaTV"><i class="fab fa-youtube"></i></a>
+            <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" class="social-icon" aria-label="Servidor de Discord de ZyrIsland"><i class="fab fa-discord"></i></a>
+        </div>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </nav>
+
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Menú móvil" aria-hidden="true">
+        <div class="mobile-nav-links">
+            <a href="../index.html" class="mobile-nav-link">
+                <span><i class="fas fa-home"></i> Inicio</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+            <a href="../index.html#miembros" class="mobile-nav-link active">
+                <span><i class="fas fa-users"></i> Miembros</span>
+                <span class="mobile-active-pill">EQUIPO</span>
+            </a>
+            <a href="https://zyrisland.net/blog/" class="mobile-nav-link">
+                <span><i class="fas fa-newspaper"></i> Blog</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+            <a href="https://zyrisland.net/soporte/terminos" class="mobile-nav-link">
+                <span><i class="fas fa-file-contract"></i> Terminos</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+            <a href="https://zyrisland.net/soporte/reglas" class="mobile-nav-link">
+                <span><i class="fas fa-shield-alt"></i> Privacidad</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+        </div>
+        <div class="mobile-nav-footer">
+            <span class="mobile-nav-socials-label">Comunidad Oficial</span>
+            <div class="mobile-nav-socials">
+                <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener" class="mobile-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@cynakaagl" target="_blank" rel="noopener" class="mobile-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" class="mobile-social-btn" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="member-detail-stage">
+        <div class="member-detail-bg" aria-hidden="true"></div>
+        <div class="hero-grid-overlay" aria-hidden="true"></div>
+        <div class="member-detail-overlay" aria-hidden="true"></div>
+
+        <div class="member-detail-container">
+            <div class="member-topbar-nav">
+                <a href="../index.html#miembros" class="btn-back-team">
+                    <i class="fas fa-arrow-left"></i> Volver a Miembros
+                </a>
+                <span class="member-profile-badge-top">
+                    <i class="fas fa-shield-alt"></i> ZYRISLAND TEAM • PERFIL OFICIAL
+                </span>
+            </div>
+
+            <div id="member-profile-root">
+                <div style="text-align:center; padding: 80px 20px; color: #abaab6; font-weight: 700;">
+                    Cargando perfil del miembro...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast-banner" role="status" aria-live="polite">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg">Copiado al portapapeles</span>
+    </div>
+
+    <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="Volver arriba" title="Volver arriba">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand-area">
+                <img src="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png" alt="Logo ZyrAkaTV">
+                <h2>ZyrAkaTV<sup style="font-size: 0.6em;">™</sup></h2>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>STUDIO</h4>
+                    <a href="../index.html#estudio">About</a>
+                    <a href="../index.html#proyectos">Portfolio</a>
+                    <a href="../index.html#miembros">Miembros</a>
+                    <a href="https://zyrisland.net/blog/" target="_blank">Blog</a>
+                    <a href="https://app.zyrisland.net" target="_blank">Events Portal</a>
+                </div>
+                <div class="footer-column">
+                    <h4>COMMUNITY</h4>
+                    <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener">Discord ZyrIsland Club</a>
+                    <a href="https://www.youtube.com/@cynakaagl" target="_blank" rel="noopener">YouTube Oficial</a>
+                    <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <div class="footer-column">
+                    <h4>LEGAL</h4>
+                    <a href="https://zyrisland.net/soporte/reglas" target="_blank">Privacy Policy</a>
+                    <a href="https://zyrisland.net/soporte/terminos" target="_blank">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>ZyrAkaTV™ 2026.<span class="red-text"> Marca comercial.</span></div>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://paypal.me/zyrakaaguilar" target="_blank" rel="noopener" aria-label="PayPal"><i class="fab fa-paypal"></i></a>
+                <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@cynakaagl" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let toastTimer;
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = text;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        const navToggle = document.getElementById("nav-toggle");
+        const mobileDrawer = document.getElementById("mobile-nav-drawer");
+        const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
+
+        function setMobileMenuOpen(open) {
+            if (!navToggle || !mobileDrawer || !mobileBackdrop) return;
+            navToggle.classList.toggle("is-open", open);
+            navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            mobileDrawer.classList.toggle("is-open", open);
+            mobileDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+            mobileBackdrop.classList.toggle("is-open", open);
+            document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        if (navToggle && mobileDrawer && mobileBackdrop) {
+            navToggle.addEventListener("click", () => setMobileMenuOpen(!navToggle.classList.contains("is-open")));
+            mobileBackdrop.addEventListener("click", () => setMobileMenuOpen(false));
+            mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMobileMenuOpen(false)));
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 960 && navToggle.classList.contains("is-open")) setMobileMenuOpen(false);
+            }, { passive: true });
+        }
+
+        const scrollProgressBar = document.getElementById("scroll-progress-bar");
+        const backToTopBtn = document.getElementById("back-to-top-btn");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            if (scrollProgressBar) scrollProgressBar.style.width = `${pct}%`;
+            if (backToTopBtn) backToTopBtn.classList.toggle("visible", scrollTop > 380);
+        }, { passive: true });
+
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        }
+
+        function bindSpotlight(root = document) {
+            const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            if (!supportsHover) return;
+            root.querySelectorAll(".spotlight-surface").forEach((card) => {
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+                });
+            });
+        }
+
+        const SOCIAL_META = {
+            youtube: { label: "YouTube", icon: "fab fa-youtube" },
+            instagram: { label: "Instagram", icon: "fab fa-instagram" },
+            twitter: { label: "X / Twitter", icon: "fab fa-x-twitter" },
+            x: { label: "X / Twitter", icon: "fab fa-x-twitter" },
+            twitch: { label: "Twitch", icon: "fab fa-twitch" },
+            tiktok: { label: "TikTok", icon: "fab fa-tiktok" },
+            kick: { label: "Kick", icon: "fas fa-video" },
+            github: { label: "GitHub", icon: "fab fa-github" },
+            discord: { label: "Discord", icon: "fab fa-discord" },
+            web: { label: "Sitio Web", icon: "fas fa-globe" }
+        };
+
+        async function loadMemberDetail() {
+            const root = document.getElementById("member-profile-root");
+            const params = new URLSearchParams(window.location.search);
+            const requestedId = (params.get("id") || "").trim().toLowerCase();
+
+            try {
+                const res = await fetch(`../data/members.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) throw new Error("No se pudo cargar members.json");
+                const raw = await res.json();
+                const members = Array.isArray(raw) ? raw : (raw.miembros || raw.members || []);
+
+                const member = members.find((m) => String(m.id || "").toLowerCase() === requestedId) || (!requestedId ? members[0] : null);
+
+                if (!member) {
+                    document.title = "Miembro no encontrado | ZyrAkaTV™";
+                    root.innerHTML = `
+                        <div class="member-detail-card" style="text-align:center; padding: 54px 28px;">
+                            <h1 style="margin: 0 0 12px 0; font-size: 2rem; font-weight: 900;">MIEMBRO NO ENCONTRADO</h1>
+                            <p style="color: #abaab6; max-width: 520px; margin: 0 auto 26px auto; line-height: 1.6;">
+                                No encontramos el perfil solicitado dentro del directorio del ZyrIsland Team.
+                            </p>
+                            <a href="../index.html#miembros" class="btn-primary btn-glow-sweep">
+                                <i class="fas fa-users"></i> Ver todos los miembros
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const mainName = member.nombre || "Miembro";
+                const mcNick = (member.minecraft_username || "Steve").trim();
+                const headUrl = `https://mc-heads.net/avatar/${encodeURIComponent(mcNick)}/240`;
+                const bustUrl = `https://mc-heads.net/head/${encodeURIComponent(mcNick)}/160`;
+                const fallbackHead = `https://mc-heads.net/avatar/Steve/240`;
+
+                const discordName = member.discord_nombre || mainName;
+                const discordUser = (member.discord_usuario || "").replace(/^@/, "");
+                const roles = Array.isArray(member.roles) ? member.roles : [];
+                const redes = member.redes || {};
+                const activeSocials = Object.entries(redes).filter(([, url]) => url && String(url).trim() !== "");
+
+                document.title = `${mainName} | ZyrIsland Team — ZyrAkaTV™`;
+
+                const otherMembers = members.filter((m) => String(m.id || "").toLowerCase() !== String(member.id || "").toLowerCase());
+
+                root.innerHTML = `
+                    <section class="member-hero-profile-card spotlight-surface">
+                        <div class="member-hero-avatar-wrap">
+                            <div class="member-hero-head">
+                                <img src="${headUrl}" alt="Cabeza de Minecraft de ${mainName}" onerror="this.onerror=null; this.src='${fallbackHead}';">
+                            </div>
+                            <span class="mc-ign-pill" title="Usuario en Minecraft Java">
+                                <i class="fas fa-cube"></i> ${mcNick}
+                            </span>
+                        </div>
+
+                        <div class="member-hero-info">
+                            <h1>${mainName}</h1>
+
+                            ${roles.length > 0 ? `
+                            <div class="member-detail-roles">
+                                ${roles.map((r) => `<span class="member-role-badge">${r}</span>`).join("")}
+                            </div>` : ""}
+
+                            <div class="discord-identity-panel">
+                                <div class="discord-id-left">
+                                    <div class="discord-id-icon"><i class="fab fa-discord"></i></div>
+                                    <div class="discord-id-texts">
+                                        <strong>${discordName}</strong>
+                                        <span>Usuario de Discord: ${discordUser ? `@${discordUser}` : "No especificado"}</span>
+                                    </div>
+                                </div>
+                                ${discordUser ? `
+                                <button type="button" class="btn-copy-discord-user" id="copy-discord-btn">
+                                    <i class="fas fa-copy"></i> Copiar @${discordUser}
+                                </button>` : ""}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="member-detail-grid">
+                        <article class="member-detail-card spotlight-surface">
+                            <h2><i class="fas fa-user-astronaut"></i> Acerca de ${mainName}</h2>
+                            <p class="member-full-bio">${member.descripcion || "Miembro activo del equipo oficial de ZyrIsland."}</p>
+
+                            <div class="member-skin-showcase">
+                                <img src="${bustUrl}" alt="Vista 3D de cabeza Minecraft de ${mcNick}" onerror="this.style.display='none';">
+                                <div>
+                                    <strong>Identidad en Minecraft Java</strong>
+                                    <span>Nick registrado: <strong>${mcNick}</strong> • Integrante oficial del ZyrIsland Team.</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <aside class="member-detail-card spotlight-surface">
+                            <h2><i class="fas fa-share-alt"></i> Redes Sociales</h2>
+                            ${activeSocials.length > 0 ? `
+                            <div class="member-socials-list">
+                                ${activeSocials.map(([key, url]) => {
+                                    const meta = SOCIAL_META[key.toLowerCase()] || { label: key.toUpperCase(), icon: "fas fa-link" };
+                                    return `
+                                    <a href="${url}" target="_blank" rel="noopener" class="member-social-link-btn">
+                                        <span class="member-social-left">
+                                            <i class="${meta.icon}"></i>
+                                            <span>${meta.label}</span>
+                                        </span>
+                                        <i class="fas fa-external-link-alt" style="font-size: 0.78rem; color: #888;"></i>
+                                    </a>`;
+                                }).join("")}
+                            </div>` : `
+                            <p style="color: #abaab6; font-size: 0.9rem; line-height: 1.6; margin: 0;">
+                                Este miembro aún no ha vinculado redes sociales públicas en su perfil.
+                            </p>`}
+                        </aside>
+                    </section>
+
+                    ${otherMembers.length > 0 ? `
+                    <section class="other-members-section">
+                        <h3>Otros integrantes del ZyrIsland Team</h3>
+                        <div class="other-members-row">
+                            ${otherMembers.map((other) => {
+                                const oSlug = encodeURIComponent(other.id || other.nombre);
+                                const oNick = (other.minecraft_username || "Steve").trim();
+                                const oHead = `https://mc-heads.net/avatar/${encodeURIComponent(oNick)}/96`;
+                                const firstRole = Array.isArray(other.roles) && other.roles.length > 0 ? other.roles[0] : "ZyrIsland Team";
+                                return `
+                                <a href="index.html?id=${oSlug}" class="other-member-chip-card spotlight-surface">
+                                    <img src="${oHead}" alt="${other.nombre}" onerror="this.onerror=null; this.src='https://mc-heads.net/avatar/Steve/96';">
+                                    <div>
+                                        <strong>${other.nombre}</strong>
+                                        <span>${firstRole}</span>
+                                    </div>
+                                </a>`;
+                            }).join("")}
+                        </div>
+                    </section>` : ""}
+                `;
+
+                bindSpotlight(root);
+
+                const copyBtn = document.getElementById("copy-discord-btn");
+                if (copyBtn && discordUser) {
+                    copyBtn.addEventListener("click", async () => {
+                        try {
+                            await navigator.clipboard.writeText(discordUser);
+                            showToast(`Usuario de Discord "${discordUser}" copiado`);
+                        } catch (err) {
+                            showToast("No se pudo copiar automáticamente");
+                        }
+                    });
+                }
+            } catch (err) {
+                root.innerHTML = `
+                    <div class="member-detail-card" style="text-align:center; padding: 50px 24px;">
+                        <h1 style="margin: 0 0 10px 0;">ERROR AL CARGAR PERFIL</h1>
+                        <p style="color: #abaab6; margin: 0 0 22px 0;">No se pudo leer el archivo data/members.json.</p>
+                        <a href="../index.html#miembros" class="btn-primary">Volver al Inicio</a>
+                    </div>
+                `;
+            }
+        }
+
+        loadMemberDetail();
+    </script>
+</body>
+</html>

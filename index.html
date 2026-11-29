@@ -96,6 +96,10 @@
                 <span><i class="fas fa-home"></i> Inicio</span>
                 <span class="mobile-active-pill">ACTUAL</span>
             </a>
+            <a href="#miembros" class="mobile-nav-link">
+                <span><i class="fas fa-users"></i> Miembros</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
             <a href="https://zyrisland.net/blog/" class="mobile-nav-link">
                 <span><i class="fas fa-newspaper"></i> Blog</span>
                 <i class="fas fa-chevron-right mobile-nav-arrow"></i>
@@ -391,6 +395,22 @@
             </div>
         </section>
 
+        <section id="miembros" class="members-section">
+            <div class="section-bg-media members-bg-media" aria-hidden="true"></div>
+            <div class="section-bg-overlay" aria-hidden="true"></div>
+            <div class="ambient-orb orb-red-left" aria-hidden="true"></div>
+
+            <div class="section-container">
+                <div class="section-header-center reveal-item" data-reveal="up">
+                    <span class="section-tag">ZYRISLAND TEAM</span>
+                    <h2 class="section-title">MIEMBROS DEL <span class="highlight">EQUIPO</span></h2>
+                    <p class="section-subtitle">Conoce a los creadores, desarrolladores, artistas y organizadores detrás de cada proyecto. Haz clic en cualquier miembro para ver su perfil completo.</p>
+                </div>
+
+                <div id="members-grid" class="members-preview-grid"></div>
+            </div>
+        </section>
+
         <section id="noticias" class="news-section">
             <div class="section-container">
                 <div class="section-header-center reveal-item" data-reveal="up">
@@ -444,6 +464,7 @@
                     <h4>STUDIO</h4>
                     <a href="https://zyrisland.net/#estudio" target="_blank">About</a>
                     <a href="https://zyrisland.net/#proyectos" target="_blank">Portfolio</a>
+                    <a href="https://zyrisland.net/#miembros" target="_blank">Miembros</a>
                     <a href="https://zyrisland.net/blog/" target="_blank">Blog</a>
                     <a href="https://app.zyrisland.net" target="_blank">Events Portal</a>
                 </div>
@@ -760,6 +781,107 @@
             resetTimer();
         }
 
+        /* =========================================================
+           5. MIEMBROS DEL EQUIPO (CARGA DINÁMICA DESDE data/members.json)
+           ========================================================= */
+        const SOCIAL_ICON_MAP = {
+            youtube: "fab fa-youtube",
+            instagram: "fab fa-instagram",
+            twitter: "fab fa-x-twitter",
+            x: "fab fa-x-twitter",
+            twitch: "fab fa-twitch",
+            tiktok: "fab fa-tiktok",
+            kick: "fas fa-video",
+            github: "fab fa-github",
+            discord: "fab fa-discord",
+            web: "fas fa-globe"
+        };
+
+        async function loadMembers() {
+            const fallbackMembers = [
+                {
+                    id: "zyrakatv",
+                    minecraft_username: "ZyrAkaAguilar",
+                    nombre: "ZyrAkaTV",
+                    discord_nombre: "ZyrAkaTV™",
+                    discord_usuario: "zyrakatv",
+                    descripcion: "Fundador y director del equipo ZyrIsland.",
+                    roles: ["Fundador", "Director"],
+                    redes: {}
+                }
+            ];
+
+            try {
+                const res = await fetch(`data/members.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) throw new Error("Sin members.json");
+                const data = await res.json();
+                const items = Array.isArray(data) ? data : (data.miembros || data.members || fallbackMembers);
+                renderMemberPreviews(items);
+            } catch (e) {
+                renderMemberPreviews(fallbackMembers);
+            }
+        }
+
+        function renderMemberPreviews(members) {
+            const grid = document.getElementById("members-grid");
+            if (!grid) return;
+
+            grid.innerHTML = members.map((m, idx) => {
+                const slug = encodeURIComponent(m.id || m.nombre || `member-${idx}`);
+                const mcNick = (m.minecraft_username || "Steve").trim();
+                const headUrl = `https://mc-heads.net/avatar/${encodeURIComponent(mcNick)}/160`;
+                const fallbackHeadUrl = `https://mc-heads.net/avatar/Steve/160`;
+
+                const mainName = m.nombre || "Miembro";
+                const discordName = m.discord_nombre || mainName;
+                const discordUser = (m.discord_usuario || "").replace(/^@/, "");
+
+                const roles = Array.isArray(m.roles) ? m.roles : [];
+                const visibleRoles = roles.slice(0, 3);
+                const extraRoles = Math.max(0, roles.length - 3);
+
+                const redes = m.redes || {};
+                const activeSocialKeys = Object.keys(redes).filter((k) => redes[k] && String(redes[k]).trim() !== "");
+
+                return `
+                <a href="miembros/index.html?id=${slug}" class="member-preview-card spotlight-surface tilt-card reveal-item" data-reveal="up" style="--stagger: ${idx * 0.08}s;" aria-label="Ver perfil completo de ${mainName}">
+                    <div>
+                        <div class="member-card-header">
+                            <div class="member-head-frame">
+                                <img src="${headUrl}" alt="Cabeza de Minecraft de ${mainName}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackHeadUrl}';">
+                            </div>
+                            <div class="member-identity-col">
+                                <h3 class="member-main-name">${mainName}</h3>
+                                <div class="member-discord-chip" title="Discord: ${discordName} (@${discordUser})">
+                                    <i class="fab fa-discord"></i>
+                                    <span>${discordName}${discordUser ? ` <small>@${discordUser}</small>` : ""}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${roles.length > 0 ? `
+                        <div class="member-roles-row" style="margin-top: 16px;">
+                            ${visibleRoles.map((r) => `<span class="member-role-badge">${r}</span>`).join("")}
+                            ${extraRoles > 0 ? `<span class="member-role-badge role-more">+${extraRoles}</span>` : ""}
+                        </div>` : ""}
+
+                        <p class="member-preview-desc" style="margin-top: 14px;">${m.descripcion || "Miembro oficial del equipo ZyrIsland."}</p>
+                    </div>
+
+                    <div class="member-card-footer">
+                        <div class="member-socials-mini" aria-hidden="true">
+                            ${activeSocialKeys.slice(0, 4).map((key) => `<i class="${SOCIAL_ICON_MAP[key.toLowerCase()] || 'fas fa-link'}"></i>`).join("")}
+                        </div>
+                        <span class="member-view-cta">Ver perfil <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                `;
+            }).join("");
+
+            bindRevealElements(grid);
+            bindInteractiveCards(grid);
+        }
+
         async function loadNews() {
             const fallbackNews = [
                 {
@@ -804,6 +926,7 @@
             bindInteractiveCards(grid);
         }
 
+        loadMembers();
         loadNews();
     </script>
 </body>

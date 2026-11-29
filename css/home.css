@@ -605,6 +605,10 @@ body {
     background-image: url('https://app.zyrisland.net/assets/backgrounds/render_006.png');
 }
 
+.members-bg-media {
+    background-image: url('https://app.zyrisland.net/assets/backgrounds/render_007.png');
+}
+
 .section-bg-overlay {
     position: absolute;
     inset: 0;
@@ -1270,6 +1274,657 @@ body {
     margin: 0;
 }
 
+/* =========================================================
+   SECCIÓN MIEMBROS (PREVIEW EN PÁGINA PRINCIPAL)
+   ========================================================= */
+.members-section {
+    position: relative;
+    padding: 110px 0;
+    background: radial-gradient(circle at 50% 10%, rgba(204, 18, 36, 0.1) 0%, #070709 68%);
+    border-top: 1px solid #181820;
+    overflow: hidden;
+}
+
+.members-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 26px;
+}
+
+.member-preview-card {
+    background: linear-gradient(155deg, rgba(18, 18, 26, 0.95) 0%, rgba(11, 11, 16, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid rgba(204, 18, 36, 0.45);
+    border-radius: 12px;
+    padding: 26px;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.member-preview-card:hover {
+    border-color: var(--accent-red);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), 0 0 30px rgba(204, 18, 36, 0.22);
+}
+
+.member-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.member-head-frame {
+    position: relative;
+    width: 74px;
+    height: 74px;
+    border-radius: 10px;
+    background-color: #161620;
+    border: 2px solid rgba(204, 18, 36, 0.55);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 18px rgba(204, 18, 36, 0.18);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+
+.member-preview-card:hover .member-head-frame {
+    transform: scale(1.06) rotate(-2deg);
+    border-color: #ff4456;
+}
+
+.member-head-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.member-identity-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.member-main-name {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.25s;
+}
+
+.member-preview-card:hover .member-main-name {
+    color: #ffccd1;
+}
+
+.member-discord-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(88, 101, 242, 0.14);
+    border: 1px solid rgba(88, 101, 242, 0.35);
+    color: #c7ceff;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    max-width: 100%;
+}
+
+.member-discord-chip i {
+    color: #7289da;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.member-discord-chip span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-discord-chip small {
+    color: #969ec9;
+    font-weight: 600;
+}
+
+.member-roles-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.member-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(204, 18, 36, 0.14);
+    border: 1px solid rgba(204, 18, 36, 0.38);
+    color: #ff7582;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.member-role-badge.role-more {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #c4c4d0;
+}
+
+.member-preview-desc {
+    margin: 0;
+    color: #b8b8c6;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.member-card-footer {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.member-socials-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #8c8c9c;
+    font-size: 0.95rem;
+}
+
+.member-preview-card:hover .member-socials-mini {
+    color: #d4d4e0;
+}
+
+.member-view-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #ff4456;
+    transition: gap 0.25s ease;
+}
+
+.member-preview-card:hover .member-view-cta {
+    gap: 11px;
+    color: #ffffff;
+}
+
+/* =========================================================
+   PÁGINA DEDICADA DE DETALLE DE MIEMBRO (miembros/index.html)
+   ========================================================= */
+.member-detail-stage {
+    position: relative;
+    min-height: 100vh;
+    margin-top: 80px;
+    padding: 36px 24px 100px 24px;
+    background-color: #070709;
+    overflow: hidden;
+}
+
+.member-detail-bg {
+    position: absolute;
+    inset: -2%;
+    background-image:
+        url('https://app.zyrisland.net/assets/backgrounds/render_004.png'),
+        url('https://app.zyrisland.net/assets/backgrounds/render_007.png');
+    background-size: cover;
+    background-position: center top;
+    opacity: 0.18;
+    filter: brightness(0.75) saturate(1.15);
+    animation: heroKenBurns 28s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.member-detail-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(204, 18, 36, 0.22) 0%, rgba(9, 9, 14, 0.76) 55%, #070709 100%),
+        linear-gradient(to bottom, rgba(7, 7, 9, 0.3) 0%, rgba(7, 7, 9, 0.95) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.member-detail-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+.member-topbar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.btn-back-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(18, 18, 26, 0.9);
+    border: 1px solid #2b2b38;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: border-color 0.25s, background-color 0.25s, transform 0.2s;
+}
+
+.btn-back-team i {
+    color: var(--accent-red);
+    transition: transform 0.25s;
+}
+
+.btn-back-team:hover {
+    border-color: var(--accent-red);
+    background: rgba(204, 18, 36, 0.14);
+    transform: translateY(-2px);
+}
+
+.btn-back-team:hover i {
+    transform: translateX(-3px);
+}
+
+.member-profile-badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(204, 18, 36, 0.14);
+    border: 1px solid rgba(204, 18, 36, 0.38);
+    color: #ff6b79;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 5px;
+}
+
+.member-hero-profile-card {
+    background: linear-gradient(145deg, rgba(19, 19, 28, 0.96) 0%, rgba(11, 11, 16, 0.96) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid #282836;
+    border-top: 3px solid var(--accent-red);
+    border-radius: 14px;
+    padding: 36px 38px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+}
+
+.member-hero-avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.member-hero-head {
+    width: 148px;
+    height: 148px;
+    border-radius: 14px;
+    background: #14141e;
+    border: 3px solid var(--accent-red);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75), 0 0 28px rgba(204, 18, 36, 0.28);
+    overflow: hidden;
+}
+
+.member-hero-head img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.mc-ign-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #15151f;
+    border: 1px solid #2a2a38;
+    color: #c8c8d6;
+    font-family: monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 5px;
+}
+
+.mc-ign-pill i {
+    color: #10b981;
+}
+
+.member-hero-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.member-hero-info h1 {
+    margin: 0 0 14px 0;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.7px;
+}
+
+.member-detail-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.member-detail-roles .member-role-badge {
+    font-size: 0.76rem;
+    padding: 6px 13px;
+}
+
+.discord-identity-panel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    background: rgba(88, 101, 242, 0.12);
+    border: 1px solid rgba(88, 101, 242, 0.36);
+    border-radius: 9px;
+    padding: 12px 18px;
+}
+
+.discord-id-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.discord-id-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #5865F2;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.discord-id-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.discord-id-texts strong {
+    font-size: 0.96rem;
+    color: #ffffff;
+}
+
+.discord-id-texts span {
+    font-size: 0.8rem;
+    color: #b8c1f8;
+    font-weight: 600;
+}
+
+.btn-copy-discord-user {
+    background: rgba(88, 101, 242, 0.25);
+    border: 1px solid rgba(88, 101, 242, 0.55);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background-color 0.25s, transform 0.2s;
+}
+
+.btn-copy-discord-user:hover {
+    background: #5865F2;
+    transform: translateY(-1px);
+}
+
+.member-detail-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+    margin-bottom: 42px;
+}
+
+.member-detail-card {
+    background-color: rgba(16, 16, 22, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 28px 30px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.member-detail-card h2 {
+    margin: 0 0 18px 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.member-detail-card h2 i {
+    color: var(--accent-red);
+}
+
+.member-full-bio {
+    margin: 0 0 24px 0;
+    color: #d4d4e0;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+.member-skin-showcase {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #14141d;
+    border: 1px solid #242432;
+    border-radius: 9px;
+    padding: 16px 20px;
+}
+
+.member-skin-showcase img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.member-skin-showcase div strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.member-skin-showcase div span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    display: block;
+}
+
+.member-socials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.member-social-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #14141d;
+    border: 1px solid #262634;
+    border-radius: 8px;
+    padding: 13px 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: border-color 0.25s, background-color 0.25s, transform 0.2s;
+}
+
+.member-social-link-btn:hover {
+    border-color: var(--accent-red);
+    background: rgba(204, 18, 36, 0.14);
+    transform: translateY(-2px);
+}
+
+.member-social-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.member-social-left i {
+    width: 22px;
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--accent-red);
+}
+
+.other-members-section h3 {
+    margin: 0 0 18px 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #d8d8e4;
+}
+
+.other-members-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.other-member-chip-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(16, 16, 22, 0.92);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: #ffffff;
+    transition: border-color 0.25s, transform 0.2s;
+}
+
+.other-member-chip-card:hover {
+    border-color: var(--accent-red);
+    transform: translateY(-2px);
+}
+
+.other-member-chip-card img {
+    width: 46px;
+    height: 46px;
+    border-radius: 7px;
+    image-rendering: pixelated;
+    border: 1px solid rgba(204, 18, 36, 0.45);
+    flex-shrink: 0;
+}
+
+.other-member-chip-card strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.other-member-chip-card span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.toast-banner {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    background-color: #111118;
+    border: 1px solid #2c2c38;
+    border-left: 4px solid var(--accent-red);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 7px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.78);
+    transform: translateY(140%);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    z-index: 3000;
+}
+
+.toast-banner.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-banner i {
+    color: var(--accent-red);
+}
+
 .news-section {
     padding: 110px 0;
     background: radial-gradient(circle at 50% 0%, rgba(204, 18, 36, 0.07) 0%, #070709 65%);
@@ -1792,6 +2447,7 @@ body {
     .about-section,
     .showcase-section,
     .minigames-section,
+    .members-section,
     .news-section {
         padding: 72px 0;
     }
@@ -1895,6 +2551,44 @@ body {
 
     .minigame-desc {
         font-size: 0.78rem;
+    }
+
+    .members-preview-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .member-detail-stage {
+        margin-top: 68px;
+        padding: 24px 18px 72px 18px;
+    }
+
+    .member-hero-profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+        gap: 22px;
+    }
+
+    .member-detail-roles {
+        justify-content: center;
+    }
+
+    .discord-identity-panel {
+        width: 100%;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .member-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .toast-banner {
+        left: 16px;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
     }
 
     .news-grid {
