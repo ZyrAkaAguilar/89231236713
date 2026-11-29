@@ -1,40 +1,51 @@
 [
   {
-    "id": "zyrakatv",
+    "id": "cynakaagl",
     "minecraft_username": "ZyrAkaAguilar",
-    "nombre": "ZyrAkaTV",
-    "discord_nombre": "ZyrAkaTV™",
-    "discord_usuario": "zyrakatv",
-    "descripcion": "Fundador de ZyrAkaTV™ y director principal de ZyrIsland. Encargado de la dirección creativa, desarrollo de sistemas y mecánicas personalizadas, arquitectura web, producción audiovisual y organización general de eventos en vivo.",
+    "nombre": "CynAkaAguilar",
+    "discord_nombre": "CynAkaAguilar",
+    "discord_usuario": "cynagl",
+    "descripcion": "Fundadora e Directora del ZyrAkaTV, encargada de la direccion creativa, desarrollo de sistemas, arquitectura web, produccion audiovisual y organizacion general de eventos.",
     "roles": [
-      "Fundador",
-      "Director de Eventos",
+      "Fundadora",
+      "Directora de Eventos",
       "Lead Developer",
-      "Productor"
+      "Productora"
     ],
     "redes": {
-      "youtube": "https://www.youtube.com/@cynakaagl",
+      "youtube": "https://www.youtube.com/@zyrakatv",
       "instagram": "https://www.instagram.com/cynakaagl/",
-      "discord": "https://discord.gg/DVBdqXgsGu",
+      "discord": "",
+      "x": "",
+      "twitch": "",
+      "tiktok": "",
+      "kick": "",
+      "github": "",
       "web": "https://zyrisland.net/"
     }
   },
   {
     "id": "avathecat",
-    "minecraft_username": "AvaTheCat",
+    "minecraft_username": "AvaTheCatto",
     "nombre": "AvaTheCat",
-    "discord_nombre": "AvaTheCat",
-    "discord_usuario": "avathecat",
-    "descripcion": "Artista principal del ZyrIsland Team. Responsable de la dirección estética, diseño visual, texturas personalizadas y acabados artísticos que mantienen la esencia Minecraft con una identidad única en cada evento.",
+    "discord_nombre": "Ava ^^♪",
+    "discord_usuario": "avathecat28",
+    "descripcion": "Artista principal del ZyrIsland Team. Responsable de la dirección estética, diseño visual y todo el arte del canal y servidores de discord.",
     "roles": [
       "Lead Artist",
-      "Estética & Arte",
-      "Resource Pack Artist"
+      "Estetica & Arte",
+      "Betatester"
     ],
     "redes": {
+      "youtube": "",
       "instagram": "",
-      "twitter": "",
-      "youtube": ""
+      "discord": "",
+      "x": "",
+      "twitch": "",
+      "tiktok": "",
+      "kick": "",
+      "github": "",
+      "web": ""
     }
   }
 ]
