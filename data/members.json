@@ -25,6 +25,31 @@
     }
   },
   {
+    "id": "elgangaa",
+    "minecraft_username": "Elgangaa",
+    "nombre": "Elgangaa",
+    "discord_nombre": "ElGanga",
+    "discord_usuario": "gangathe",
+    "descripcion": "Co-Fundador del ZyrAkaTV, responsable de la organizacion y la construccion de los servidores del ZyrIsland.",
+    "roles": [
+      "Co-Founder",
+      "Builder",
+      "Organizador",
+      "Betatester"
+    ],
+    "redes": {
+      "youtube": "",
+      "instagram": "",
+      "discord": "",
+      "x": "",
+      "twitch": "",
+      "tiktok": "",
+      "kick": "",
+      "github": "",
+      "web": ""
+    }
+  },
+  {
     "id": "avathecat",
     "minecraft_username": "AvaTheCatto",
     "nombre": "AvaTheCat",
