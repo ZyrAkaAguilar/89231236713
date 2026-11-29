@@ -25,21 +25,72 @@
     <meta name="twitter:image" content="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png">
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "ZyrAkaTV™ | Official Website",
-      "alternateName": "ZyrIsland Official",
+      "@type": "WebSite",
+      "@id": "https://zyrisland.net/#website",
       "url": "https://zyrisland.net/",
-      "logo": "https://app.zyrisland.net/assets/icons/zyrakatv-ico.png",
-      "description": "Estudio creador de eventos en vivo, servidores personalizados y minijuegos competitivos en Minecraft.",
+      "name": "ZyrIsland - ZyrAkaTV",
+      "alternateName": ["ZyrAkaTV", "ZyrIsland", "ZyrIsland Minigames"],
+      "inLanguage": "es"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://zyrisland.net/#organization",
+      "name": "ZyrAkaTV",
+      "alternateName": ["ZyrIsland", "ZyrIsland Team"],
+      "url": "https://zyrisland.net/",
       "sameAs": [
-        "https://www.instagram.com/cynakaagl/",
         "https://www.youtube.com/@zyrakatv",
-        "https://discord.gg/DVBdqXgsGu"
+        "https://www.instagram.com/cynakaagl/"
+      ],
+      "founder": {
+        "@id": "https://zyrisland.net/miembros/index.html?id=cynakaagl"
+      },
+      "member": [
+        { "@id": "https://zyrisland.net/miembros/index.html?id=cynakaagl" },
+        { "@id": "https://zyrisland.net/miembros/index.html?id=elgangaa" },
+        { "@id": "https://zyrisland.net/miembros/index.html?id=avathecat" }
       ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zyrisland.net/#cynakaagl",
+      "name": "CynAkaAguilar",
+      "alternateName": ["ZyrAkaAguilar", "cynagl"],
+      "jobTitle": ["Fundadora", "Directora de Eventos", "Lead Developer", "Productora"],
+      "description": "Fundadora y Directora de ZyrAkaTV, encargada de la dirección creativa, desarrollo de sistemas, arquitectura web, producción audiovisual y organización general de eventos.",
+      "url": "https://zyrisland.net/",
+      "sameAs": [
+        "https://www.youtube.com/@zyrakatv",
+        "https://www.instagram.com/cynakaagl/",
+        "https://zyrisland.net/"
+      ],
+      "worksFor": { "@id": "https://zyrisland.net/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zyrisland.net/#elgangaa",
+      "name": "Elgangaa",
+      "alternateName": ["ElGanga", "gangathe"],
+      "jobTitle": ["Co-Founder", "Builder", "Organizador", "Betatester"],
+      "description": "Co-Fundador de ZyrAkaTV, responsable de la organización y la construcción de los servidores de ZyrIsland.",
+      "worksFor": { "@id": "https://zyrisland.net/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zyrisland.net/#avathecat",
+      "name": "AvaTheCatto",
+      "alternateName": ["AvaTheCat", "avathecat28"],
+      "jobTitle": ["Lead Artist", "Estética & Arte", "Betatester"],
+      "description": "Artista principal del ZyrIsland Team. Responsable de la dirección estética, diseño visual y todo el arte del canal y servidores de Discord.",
+      "worksFor": { "@id": "https://zyrisland.net/#organization" }
     }
-    </script>
+  ]
+}
+</script>
 
     <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
