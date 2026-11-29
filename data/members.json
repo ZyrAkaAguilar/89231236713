@@ -48,29 +48,5 @@
       "github": "",
       "web": "https://zyrisland.net/miembros/index.html?id=elgangaa"
     }
-  },
-  {
-    "id": "avathecat",
-    "minecraft_username": "AvaTheCatto",
-    "nombre": "AvaTheCat",
-    "discord_nombre": "Ava ^^♪",
-    "discord_usuario": "avathecat28",
-    "descripcion": "Artista principal del ZyrIsland Team. Responsable de la dirección estética, diseño visual y todo el arte del canal y servidores de discord.",
-    "roles": [
-      "Lead Artist",
-      "Estetica & Arte",
-      "Betatester"
-    ],
-    "redes": {
-      "youtube": "",
-      "instagram": "https://www.tumblr.com/avathecatto",
-      "discord": "",
-      "x": "",
-      "twitch": "",
-      "tiktok": "",
-      "kick": "",
-      "github": "",
-      "web": "https://www.tumblr.com/avathecatto"
-    }
   }
 ]
