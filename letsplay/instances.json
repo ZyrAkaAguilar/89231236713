@@ -1,0 +1,90 @@
+{
+  "actualizado": "2026-12-02T19:30:00Z",
+  "instancias": [
+    {
+      "id": "zyrisland-betatest",
+      "mostrar": true,
+      "online": true,
+      "estado_texto": "EN VIVO • BETA PÚBLICA",
+      "accent_color": "#7c5cff",
+      "nombre": "ZyrIsland Minigames — Beta",
+      "subtitulo": "Sesión abierta de minijuegos y mecánicas personalizadas",
+      "descripcion_corta": "Prueba los nuevos minijuegos, texturas y sistemas de ZyrIsland antes del lanzamiento oficial.",
+      "descripcion_completa": "Bienvenidos a la sesión oficial de pruebas de ZyrIsland Minigames. Estamos testeando rendimiento, mecánicas de partida, sonidos personalizados y tablas de puntuación en vivo.\n\nNo necesitas instalar mods pesados: al entrar al servidor se descargará automáticamente el paquete de recursos oficial.",
+      "imagen": "https://zyrisland.net/assets/banner-zyrisland.png",
+      "icono": "https://zyrisland.net/assets/icon-zyrisland.png",
+      "ip": "play.zyrisland.net",
+      "version": "Java 1.21.1 - 1.21.11",
+      "modpack": "Vanilla / Fabric (Resource Pack integrado)",
+      "jugadores": {
+        "actuales": 14,
+        "maximos": 40
+      },
+      "host": "ZyrAkaAguilar",
+      "host_rol": "Directora & Host Principal",
+      "tags": ["Minijuegos", "Java 1.21", "Público"],
+      "notas": [
+        "Idiomas soportados en cliente: Español (es_mx) e Inglés (en_us).",
+        "Activa los paquetes de recursos del servidor en 'Activado' antes de entrar.",
+        "Reporta cualquier bug en el canal oficial de Discord de ZyrAkaTV."
+      ],
+      "discord_url": "https://zyrisland.net/"
+    },
+    {
+      "id": "survival-comunidad",
+      "mostrar": true,
+      "online": true,
+      "estado_texto": "SERVIDOR ACTIVO",
+      "accent_color": "#00d970",
+      "nombre": "ZyrAkaTV Survival & Eventos",
+      "subtitulo": "Mundo comunitario de construcción y dinámicas con el equipo",
+      "descripcion_corta": "Construye, explora y participa en dinámicas improvisadas junto a Elgangaa, AvaTheCatto y CynAkaAguilar.",
+      "descripcion_completa": "Servidor abierto para pasar el rato, construir bases en equipo y grabar dinámicas para el canal de ZyrAkaTV.\n\nEl mapa cuenta con zonas protegidas, eventos sorpresa activados por los administradores y economía básica entre jugadores.",
+      "imagen": "https://zyrisland.net/assets/banner-survival.png",
+      "icono": "https://zyrisland.net/assets/icon-survival.png",
+      "ip": "mc.zyrakaworld.net",
+      "version": "Java 1.21.1",
+      "modpack": "Vanilla / Optimización (Sodium)",
+      "jugadores": {
+        "actuales": 8,
+        "maximos": 30
+      },
+      "host": "Elgangaa",
+      "host_rol": "Co-Founder & Builder",
+      "tags": ["Survival", "Comunidad", "Construcción"],
+      "notas": [
+        "Respeta las construcciones de otros jugadores.",
+        "El PvP está desactivado fuera de las arenas de evento."
+      ],
+      "discord_url": "https://zyrisland.net/"
+    },
+    {
+      "id": "evento-especial-arte",
+      "mostrar": true,
+      "online": false,
+      "estado_texto": "PRÓXIMAMENTE",
+      "accent_color": "#ff5c8a",
+      "nombre": "Build Battle & Showcase Estético",
+      "subtitulo": "Competencia temática de construcción y diseño",
+      "descripcion_corta": "Prepárate para demostrar tu creatividad en rondas rápidas evaluadas en vivo.",
+      "descripcion_completa": "Una actividad especial enfocada en construcción temática, decoración y estilo visual dirigida por el equipo creativo de ZyrIsland.\n\nLa IP se habilitará 15 minutos antes del inicio anunciado en nuestras redes.",
+      "imagen": "https://zyrisland.net/assets/banner-evento.png",
+      "icono": "https://zyrisland.net/assets/icon-evento.png",
+      "ip": "",
+      "version": "Java 1.21.11",
+      "modpack": "Sin mods requeridos",
+      "jugadores": {
+        "actuales": 0,
+        "maximos": 24
+      },
+      "host": "AvaTheCatto",
+      "host_rol": "Lead Artist & Host",
+      "tags": ["Evento", "Build Battle", "Especial"],
+      "notas": [
+        "La dirección IP aparecerá aquí automáticamente cuando abra el lobby.",
+        "Cupos limitados por orden de entrada."
+      ],
+      "discord_url": "https://zyrisland.net/"
+    }
+  ]
+}
