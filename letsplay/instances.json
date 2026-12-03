@@ -1,9 +1,9 @@
 {
   "instancias": [
     {
-      "id": "zyrisland-betatest",
+      "id": "zyrisland_minigames-betatest",
       "mostrar": false,
-      "online": false,
+      "online": true,
       "estado_texto": "OFFLINE",
       "nombre": "ZyrIsland Minigames — Beta Pública",
       "subtitulo": "Probando las ultimas actualizaciones, mecanicas, mapas y minijuegos disponibles.",
@@ -17,9 +17,9 @@
       "modpack_nombre": "Vanilla (Resource Pack automático)",
       "modpack_url": "",
       "jugadores": {
-        "actuales": 14,
-        "maximos": 40,
-        "usar_api_en_vivo": false
+        "actuales": 0,
+        "maximos": 100,
+        "usar_api_en_vivo": true
       },
       "host": "ZyrAkaAguilar",
       "host_rol": "Directora & Host Principal",
