@@ -19,7 +19,7 @@
       "jugadores": {
         "actuales": 14,
         "maximos": 40,
-        "usar_api_en_vivo": true
+        "usar_api_en_vivo": false
       },
       "host": "ZyrAkaAguilar",
       "host_rol": "Directora & Host Principal",
