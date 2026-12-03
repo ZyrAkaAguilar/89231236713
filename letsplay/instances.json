@@ -2,7 +2,7 @@
   "instancias": [
     {
       "id": "zyrisland-betatest",
-      "mostrar": true,
+      "mostrar": false,
       "online": true,
       "estado_texto": "BETATEST ABIERTO • EN VIVO",
       "nombre": "ZyrIsland Minigames — Beta Pública",
@@ -32,7 +32,7 @@
     },
     {
       "id": "survival-comunidad",
-      "mostrar": true,
+      "mostrar": false,
       "online": true,
       "estado_texto": "SERVIDOR ACTIVO • EN VIVO",
       "nombre": "ZyrAkaTV Survival & Dinámicas",
@@ -62,7 +62,7 @@
     },
     {
       "id": "build-battle-arte",
-      "mostrar": true,
+      "mostrar": false,
       "online": false,
       "estado_texto": "PRÓXIMAMENTE • OFFLINE",
       "nombre": "Build Battle & Showcase Estético",
