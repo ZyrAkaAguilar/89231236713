@@ -3,18 +3,18 @@
     {
       "id": "zyrisland-betatest",
       "mostrar": false,
-      "online": true,
-      "estado_texto": "BETATEST ABIERTO • EN VIVO",
+      "online": false,
+      "estado_texto": "OFFLINE",
       "nombre": "ZyrIsland Minigames — Beta Pública",
-      "subtitulo": "Sesión oficial de pruebas de mecánicas, texturas custom y minijuegos caóticos.",
+      "subtitulo": "Probando las ultimas actualizaciones, mecanicas, mapas y minijuegos disponibles.",
       "descripcion": "Únete a nuestra sesión abierta de pruebas en ZyrIsland. Estamos testeando el rendimiento del servidor, efectos de sonido personalizados, HUD en tiempo real y rotación de mapas antes del lanzamiento oficial.",
-      "imagen": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
-      "icono": "https://app.zyrisland.net/assets/icons/zyrakatv-ico.png",
+      "imagen": "https://app.zyrisland.net/assets/backgrounds/zyrisland_background.png",
+      "icono": "https://app.zyrisland.net/assets/icons/zyrisland_icon.jpg",
       "ip": "play.zyrisland.net",
-      "version": "Java 1.21.1 - 1.21.11",
-      "acceso": "Público • Premium & No-Premium",
+      "version": "Java 1.21.11 ONLY",
+      "acceso": "Publico • Premium & No-Premium",
       "modpack_requerido": false,
-      "modpack_nombre": "Vanilla / Fabric (Resource Pack automático)",
+      "modpack_nombre": "Vanilla (Resource Pack automático)",
       "modpack_url": "",
       "jugadores": {
         "actuales": 14,
@@ -25,68 +25,9 @@
       "host_rol": "Directora & Host Principal",
       "tags": ["Minijuegos", "BetaTest", "Java 1.21"],
       "objetivos": [
-        "Verificar la descarga automática del paquete de recursos al entrar.",
-        "Probar el balanceo y transiciones entre rondas de minijuegos.",
-        "Reportar cualquier bug visual, de HUD o colisiones en Discord."
-      ]
-    },
-    {
-      "id": "survival-comunidad",
-      "mostrar": false,
-      "online": true,
-      "estado_texto": "SERVIDOR ACTIVO • EN VIVO",
-      "nombre": "ZyrAkaTV Survival & Dinámicas",
-      "subtitulo": "Mundo comunitario de construcción y actividades en grupo con el equipo.",
-      "descripcion": "Servidor abierto para construir junto a la comunidad, explorar y participar en dinámicas improvisadas grabadas para el canal oficial de ZyrAkaTV.",
-      "imagen": "https://app.zyrisland.net/assets/backgrounds/render_003.png",
-      "icono": "https://app.zyrisland.net/assets/icons/zyrakatv-ico.png",
-      "ip": "mc.zyrakaworld.net",
-      "version": "Java 1.21.1",
-      "acceso": "Abierto a la comunidad",
-      "modpack_requerido": false,
-      "modpack_nombre": "Sin modpack requerido",
-      "modpack_url": "",
-      "jugadores": {
-        "actuales": 8,
-        "maximos": 30,
-        "usar_api_en_vivo": true
-      },
-      "host": "Elgangaa",
-      "host_rol": "Co-Founder & Builder",
-      "tags": ["Survival", "Comunidad", "Construcción"],
-      "objetivos": [
-        "Construcción colaborativa en la zona central del servidor.",
-        "Respetar las parcelas y construcciones de otros jugadores.",
-        "Participar en los mini-eventos anunciados en el chat."
-      ]
-    },
-    {
-      "id": "build-battle-arte",
-      "mostrar": false,
-      "online": false,
-      "estado_texto": "PRÓXIMAMENTE • OFFLINE",
-      "nombre": "Build Battle & Showcase Estético",
-      "subtitulo": "Competencia temática de construcción y diseño visual.",
-      "descripcion": "Demuestra tu estilo en rondas rápidas de construcción evaluadas en vivo por el equipo creativo de ZyrIsland. La IP se revelará aquí mismo al abrir el lobby.",
-      "imagen": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
-      "icono": "https://app.zyrisland.net/assets/icons/zyrakatv-ico.png",
-      "ip": "",
-      "version": "Java 1.21.11",
-      "acceso": "Cupos limitados",
-      "modpack_requerido": false,
-      "modpack_nombre": "Vanilla / Sodium",
-      "modpack_url": "",
-      "jugadores": {
-        "actuales": 0,
-        "maximos": 24,
-        "usar_api_en_vivo": false
-      },
-      "host": "AvaTheCatto",
-      "host_rol": "Lead Artist & Host",
-      "tags": ["Evento", "Build Battle", "Arte"],
-      "objetivos": [
-        "La IP aparecerá automáticamente cuando inicie la sesión.",
-        "Únete a Discord para recibir la notificación de apertura."
+        "Prueba de rendimiento del servidor en Minijuegos.",
+        "Prueba de balanceo de minijuegos y jugabilidad in-game.",
+        "Tomar opiniones de publico para futuras actualizaciones."
       ]
     }
   ]
