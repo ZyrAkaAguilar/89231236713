@@ -95,5 +95,28 @@
       "github": "",
       "web": ""
     }
+  },
+  {
+    "id": "ruru",
+    "minecraft_username": "gigibun",
+    "nombre": "Gigibun",
+    "discord_nombre": "ruru",
+    "discord_usuario": "gigibunn",
+    "descripcion": "La voz principal de ",
+    "roles": [
+      "Actriz de Voz",
+      "Betatester"
+    ],
+    "redes": {
+      "youtube": "",
+      "instagram": "https://www.instagram.com/g1rinosdiary/",
+      "discord": "",
+      "x": "https://x.com/gi4w1f1es",
+      "twitch": "",
+      "tiktok": "",
+      "kick": "",
+      "github": "",
+      "web": ""
+    }
   }
 ]
