@@ -2,7 +2,7 @@
   "instancias": [
     {
       "id": "zyrisland_minigames-betatest",
-      "mostrar": false,
+      "mostrar": true,
       "online": false,
       "estado_texto": "OFFLINE",
       "nombre": "ZyrIsland Minigames — Beta Pública",
