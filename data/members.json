@@ -72,5 +72,28 @@
       "github": "",
       "web": "https://www.tumblr.com/avathecatto"
     }
+  },
+  {
+    "id": "tonytheratchungus",
+    "minecraft_username": "sin_registrar",
+    "nombre": "Tony the rat chungus",
+    "discord_nombre": "Tony the rat chungus",
+    "discord_usuario": "tonytheratchungus_11807",
+    "descripcion": "Una de las artistas oficiales del ZyrAkaTV, encargada de conceptos y ilustraciones",
+    "roles": [
+      "Artista",
+      "Betatester"
+    ],
+    "redes": {
+      "youtube": "",
+      "instagram": "",
+      "discord": "",
+      "x": "",
+      "twitch": "",
+      "tiktok": "",
+      "kick": "",
+      "github": "",
+      "web": ""
+    }
   }
 ]
