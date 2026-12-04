@@ -118,5 +118,27 @@
       "github": "",
       "web": ""
     }
+  },
+  {
+    "id": "bunnie",
+    "minecraft_username": "sin_registrar",
+    "nombre": "Bunnie",
+    "discord_nombre": "bunnie ♪ ‧ ₊˚",
+    "discord_usuario": "mintchcos",
+    "descripcion": "Parte del equipo de betatest de servidores del ZyrIsland.",
+    "roles": [
+      "Betatester"
+    ],
+    "redes": {
+      "youtube": "",
+      "instagram": "",
+      "discord": "",
+      "x": "",
+      "twitch": "",
+      "tiktok": "",
+      "kick": "",
+      "github": "",
+      "web": ""
+    }
   }
 ]
