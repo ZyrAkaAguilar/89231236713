@@ -29,6 +29,34 @@
         "Prueba de balanceo de minijuegos y jugabilidad in-game.",
         "Tomar opiniones de publico para futuras actualizaciones."
       ]
+    },
+    {
+      "id": "lunaria-smp",
+      "mostrar": false,
+      "online": true,
+      "estado_texto": "ONLINE",
+      "nombre": "Lunaria",
+      "subtitulo": "Ven y juega a este maravilloso servidor!",
+      "descripcion": "Unete a jugar con nosotros en este servidor lleno de aventuras y animales por descubrir. Consutrye tu casa ",
+      "imagen": "https://app.zyrisland.net/assets/backgrounds/zyrisland_background.png",
+      "icono": "https://app.zyrisland.net/assets/icons/zyrisland_icon.jpg",
+      "ip": "",
+      "version": "Java 1.20.1 ONLY",
+      "acceso": "Publico • Premium",
+      "modpack_requerido": false,
+      "modpack_nombre": "Cargando...",
+      "modpack_url": "",
+      "jugadores": {
+        "actuales": 0,
+        "maximos": 1,
+        "usar_api_en_vivo": true
+      },
+      "host": "Alhanis",
+      "host_rol": "Creadora de Contenido",
+      "tags": ["Survival", "Mods", "smp"],
+      "objetivos": [
+        "Pasarla bien, jugar con los demas y socializar."
+      ]
     }
   ]
 }
