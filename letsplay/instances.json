@@ -32,7 +32,7 @@
     },
     {
       "id": "lunaria-smp",
-      "mostrar": false,
+      "mostrar": true,
       "online": true,
       "estado_texto": "ONLINE",
       "nombre": "Lunaria",
