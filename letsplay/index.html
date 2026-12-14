@@ -2590,7 +2590,6 @@
             }, { passive: true });
         }
 
-        /* SCROLL PROGRESS & BACK TO TOP */
         const scrollProgressBar = document.getElementById("scroll-progress-bar");
         const backToTopBtn = document.getElementById("back-to-top-btn");
 
@@ -2608,7 +2607,6 @@
             });
         }
 
-        /* PARTÍCULAS INTERACTIVAS */
         (function initParticles() {
             const canvas = document.getElementById("letsplay-particles");
             if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2795,7 +2793,6 @@
             copyText(formattedReport, "Reporte formateado copiado. ¡Pégalo en Discord!");
         });
 
-        /* UTILIDADES DE COPIADO Y TOAST */
         function showToast(text) {
             const toast = document.getElementById("toast");
             document.getElementById("toast-msg").textContent = text;
@@ -2823,7 +2820,6 @@
             }
         }
 
-        /* API EN VIVO DE JUGADORES POR INSTANCIA */
         async function resolvePlayersForInstance(inst) {
             const jug = inst.jugadores || {};
             const fallback = {
