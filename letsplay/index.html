@@ -2833,7 +2833,7 @@
             }
 
             try {
-                const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(inst.ip)}`);
+                const res = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(inst.ip)}`);
                 if (!res.ok) throw new Error("API offline");
                 const status = await res.json();
                 if (status && status.online && status.players) {
@@ -2848,7 +2848,6 @@
             return fallback;
         }
 
-        /* RENDER ESTADO VACÍO (CUANDO NO HAY INSTANCIAS VISIBLES) */
         function renderEmptyCatalogState() {
             const root = document.getElementById("letsplay-root");
             const drawerBadge = document.getElementById("drawer-live-badge");
@@ -2880,7 +2879,6 @@
             bindSpotlightCards(root);
         }
 
-        /* RENDER VISTA 1: MENÚ DE INSTANCIAS EN VIVO */
         function renderHubView() {
             const root = document.getElementById("letsplay-root");
             const detailTools = document.getElementById("detail-tools-group");
@@ -3048,7 +3046,6 @@
             }
         }
 
-        /* RENDER VISTA 2: INSTANCIA EN PANTALLA COMPLETA */
         function renderInstanceDetailView(inst) {
             const root = document.getElementById("letsplay-root");
             const detailTools = document.getElementById("detail-tools-group");
@@ -3262,7 +3259,6 @@
             });
         }
 
-        /* NAVEGACIÓN ENTRE HUB Y PANTALLA COMPLETA */
         function openInstanceFullView(id, pushHistory = true) {
             const inst = visibleInstances.find((item) => item.id === id);
             if (!inst) {
@@ -3301,7 +3297,6 @@
             }
         });
 
-        /* TELEMETRÍA Y SINCRONIZACIÓN CADA 5 SEGUNDOS */
         function updateTelemetryClock(onlineCount, fetchOk = true) {
             const dot = document.getElementById("telemetry-dot");
             const statusText = document.getElementById("telemetry-status-text");
