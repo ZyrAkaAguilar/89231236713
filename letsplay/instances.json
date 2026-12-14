@@ -33,7 +33,7 @@
     {
       "id": "lunaria-smp",
       "mostrar": false,
-      "online": true,
+      "online": false,
       "estado_texto": "ONLINE",
       "nombre": "Lunaria",
       "subtitulo": "Ven y juega a este maravilloso servidor!",
