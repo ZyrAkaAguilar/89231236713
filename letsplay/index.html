@@ -2420,39 +2420,40 @@
             if (!jug.usar_api_en_vivo || !ip) {
                 return fallback;
             }
+            
+            try {
+                const res1 = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(ip)}`);
+                if (res1.ok) {
+                    const s1 = await res1.json();
+                    const motd1 = Array.isArray(s1.motd?.clean) ? s1.motd.clean.join(" ") : String(s1.motd?.clean || "");
+                    if (s1.online === true && !motd1.toLowerCase().includes("server offline")) {
+                        return {
+                            online: true,
+                            actuales: Number(s1.players?.online ?? fallback.actuales),
+                            maximos: Number(s1.players?.max) > 0 ? Number(s1.players.max) : fallback.maximos,
+                            enVivo: true
+                        };
+                    }
+                }
+            } catch (e) {}
 
             try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                const res2 = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}`);
+                if (res2.ok) {
+                    const s2 = await res2.json();
+                    const motd2 = Array.isArray(s2.motd?.clean) ? s2.motd.clean.join(" ") : String(s2.motd?.clean || "");
+                    if (s2.online === true && !motd2.toLowerCase().includes("server offline")) {
+                        return {
+                            online: true,
+                            actuales: Number(s2.players?.online ?? fallback.actuales),
+                            maximos: Number(s2.players?.max) > 0 ? Number(s2.players.max) : fallback.maximos,
+                            enVivo: true
+                        };
+                    }
+                }
+            } catch (e) {}
 
-                const res = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(ip)}?t=${Date.now()}`, {
-                    signal: controller.signal,
-                    cache: "no-store"
-                });
-                clearTimeout(timeoutId);
-
-                if (!res.ok) throw new Error("API error");
-                const status = await res.json();
-
-                const motdClean = (status.motd?.clean || "").toLowerCase();
-                const isTrulyOnline = Boolean(
-                    status &&
-                    status.online === true &&
-                    status.players &&
-                    Number(status.players.max) > 0 &&
-                    !motdClean.includes("server offline") &&
-                    !motdClean.includes("this server is offline")
-                );
-
-                return {
-                    online: isTrulyOnline,
-                    actuales: isTrulyOnline ? Number(status.players.online ?? 0) : 0,
-                    maximos: isTrulyOnline ? Number(status.players.max ?? fallback.maximos) : fallback.maximos,
-                    enVivo: true
-                };
-            } catch (e) {
-                return fallback;
-            }
+            return fallback;
         }
 
         function getEffectiveState(inst) {
