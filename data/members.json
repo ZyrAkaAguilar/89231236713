@@ -127,6 +127,7 @@
     "discord_usuario": "mintchcos",
     "descripcion": "Parte del equipo de betatest de servidores del ZyrIsland.",
     "roles": [
+      "Artista",
       "Betatester"
     ],
     "redes": {
